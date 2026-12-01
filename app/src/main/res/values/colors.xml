@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verde_claro">#81C784</color>
+    <color name="verde_escuro">#2E7D32</color>
+    <color name="preto">#000000</color>
+    <color name="vermelho">#D32F2F</color>
+    <color name="branco">#FFFFFF</color>
+    <color name="fundo">#F5F7F5</color>
+    <color name="cinza_claro">#E0E0E0</color>
+    <color name="cinza_escuro">#616161</color>
+</resources>

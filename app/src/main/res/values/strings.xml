@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">Lista De Compras</string>
+    <string name="titulo_principal">Meus Produtos</string>
+    <string name="titulo_quantidade">Produtos:2 Comprados: 4</string>
+    <string name="titulo_cadastro_Produto">Novo Produto</string>
+    <string name="salvar">salvar</string>
+    <string name="cancelar">cancelar</string>
+    <string name="hint_nome_produto">Nome do Produto</string>
+    <string name="hint_quantidade">Quantidade</string>
+    <string name="hint_unidade">Unidade de medida</string>
+    <string name="hint_categoria">Categoria</string>
+    <string name="sucesso_cadastro">Produto cadastrado com sucesso!</string>
+    <string name="sucesso_edicao">Produto atualizado com sucesso!</string>
+    <string name="sucesso_exclusao">Produto excluído com sucesso!</string>
+    <string name="erro_nome">Informe o nome do produto</string>
+    <string name="erro_quantidade">Informe uma quantidade válida</string>
+    <string name="erro_unidade">Informe a unidade de medida</string>
+    <string name="erro_categoria">Informe a categoria</string>
+    <string name="erro_cadastro">Erro ao cadastrar produto</string>
+    <string name="erro_edicao">Erro ao atualizar produto</string>
+    <string name="erro_exclusao">Erro ao excluir produto</string>
+    <string name="lista_vazia">Nenhum produto adicionado. Toque no botão + para adicionar um produto.</string>
+    <string name="comprado">Comprado</string>
+    <string name="titulo_editar_produto">Editar Produto</string>
+    <string name="titulo_excluir">Excluir Produto</string>
+    <string name="mensagem_excluir">Deseja excluir o produto %1$s?</string>
+    <string name="botao_excluir">Excluir</string>
+    <string name="resumo_produtos">Produtos: %1$d | Comprados: %2$d</string>
+    <string name="enviar_whatsapp">Enviar pelo WhatsApp</string>
+    <string name="whatsapp_nao_instalado">WhatsApp não instalado</string>
+    <string name="lista_compartilhar_vazia">Não existem produtos para compartilhar</string>
+    <string-array name="unidades_medida">
+        <item>Unidade (un)</item>
+        <item>Quilograma (kg)</item>
+        <item>Grama (g)</item>
+        <item>Litro (L)</item>
+        <item>Mililitro (ml)</item>
+        <item>Pacote (pct)</item>
+        <item>Caixa (cx)</item>
+        <item>Dúzia (dz)</item>
+        <item>Garrafa</item>
+        <item>Lata</item>
+        <item>Bandeja</item>
+        <item>Pote</item>
+    </string-array>
+
+</resources>

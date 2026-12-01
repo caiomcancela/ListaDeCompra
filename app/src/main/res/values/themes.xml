@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ListaDeCompra" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/verde_escuro</item>
+        <item name="colorOnPrimary">@color/branco</item>
+        <item name="colorPrimaryContainer">@color/verde_claro</item>
+        <item name="colorOnPrimaryContainer">@color/preto</item>
+        <item name="colorSecondaryContainer">@color/fundo</item>
+        <item name="colorOnSecondaryContainer">@color/cinza_escuro</item>
+    </style>
+
+    <style name="Theme.ListaDeCompra" parent="Base.Theme.ListaDeCompra" />
+</resources>

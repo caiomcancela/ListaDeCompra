@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margem_padrao">16dp</dimen>
+    <dimen name="margem_pequena">8dp</dimen>
+    <dimen name="texto_titulo">28sp</dimen>
+</resources>
