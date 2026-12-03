@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import br.com.listadecompra.R
 import br.com.listadecompra.model.Produto
+import br.com.listadecompra.model.formatarMoeda
 
 class ProdutoAdapter(private val listener: ProdutoListener): RecyclerView.Adapter<ProdutoAdapter.ProdutoViewHolder>() {
     private var produtos: List<Produto> = emptyList()
@@ -23,6 +24,7 @@ class ProdutoAdapter(private val listener: ProdutoListener): RecyclerView.Adapte
     class ProdutoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
         val txtNomeProduto: TextView = itemView.findViewById(R.id.txtNomeProduto)
         val txtQuantidadeUnidade: TextView = itemView.findViewById(R.id.txtQuantidadeUnidade)
+        val txtPreco: TextView = itemView.findViewById(R.id.txtPreco)
         val txtCategoria: TextView = itemView.findViewById(R.id.txtCategoria)
         val chkComprado: CheckBox = itemView.findViewById(R.id.chkComprado)
         val btnExcluir: ImageButton = itemView.findViewById(R.id.btnExcluir)
@@ -37,7 +39,15 @@ class ProdutoAdapter(private val listener: ProdutoListener): RecyclerView.Adapte
         val produto = produtos[position]
         holder.txtNomeProduto.text = produto.nome
         holder.txtQuantidadeUnidade.text = "${produto.quantidade} ${produto.unidade}"
+        holder.txtPreco.text = holder.itemView.context.getString(
+            R.string.preco_unitario_produto,
+            formatarMoeda(produto.precoUnitarioCentavos)
+        )
         holder.txtCategoria.text = produto.categoria
+        holder.btnExcluir.contentDescription = holder.itemView.context.getString(
+            R.string.descricao_excluir_produto,
+            produto.nome
+        )
         holder.chkComprado.setOnCheckedChangeListener(null)
         holder.chkComprado.isChecked = produto.comprado
 

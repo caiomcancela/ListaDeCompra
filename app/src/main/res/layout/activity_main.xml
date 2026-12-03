@@ -58,6 +58,18 @@
         app:layout_constraintTop_toBottomOf="@id/txtMeusProdutos"
         tools:text="Produtos: 4 | Comprados: 2" />
 
+    <TextView
+        android:id="@+id/txtTotalEstimado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtResumo"
+        tools:text="Total estimado: R$ 42,50" />
+
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/campoPesquisa"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -68,7 +80,7 @@
         android:hint="@string/pesquisar_produtos"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtResumo">
+        app:layout_constraintTop_toBottomOf="@id/txtTotalEstimado">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edtPesquisa"

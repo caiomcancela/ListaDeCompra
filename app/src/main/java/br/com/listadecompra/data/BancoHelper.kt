@@ -16,20 +16,22 @@ class BancoHelper (context : Context) :
                 $CAMPO_QTD       TEXT NOT NULL,
                 $CAMPO_UNIDADE   TEXT NOT NULL,
                 $CAMPO_CAT       TEXT,
-                $CAMPO_COMPRADO  INTEGER NOT NULL DEFAULT 0
+                $CAMPO_COMPRADO  INTEGER NOT NULL DEFAULT 0,
+                $CAMPO_PRECO     INTEGER NOT NULL DEFAULT 0
              )
              """.trimIndent()
         )
     }
 
     override fun onUpgrade(db: SQLiteDatabase,versaoAntiga: Int,versaoNova: Int ){
-        db.execSQL("DROP TABLE IF EXISTS $TABELA")
-        onCreate(db)
+        if (versaoAntiga < 2) {
+            db.execSQL("ALTER TABLE $TABELA ADD COLUMN $CAMPO_PRECO INTEGER NOT NULL DEFAULT 0")
+        }
     }
 
     companion object {
         const val NOME_BANCO = "ListaDeTarefa"
-        const val VERSAO_BANCO= 1
+        const val VERSAO_BANCO= 2
         const val TABELA = "produtos"
         const val CAMPO_ID = "id"
         const val CAMPO_NOME = "nome"
@@ -37,6 +39,7 @@ class BancoHelper (context : Context) :
         const val CAMPO_UNIDADE = "unidade"
         const val CAMPO_CAT = "categoria"
         const val CAMPO_COMPRADO = "comprado"
+        const val CAMPO_PRECO = "preco_unitario_centavos"
     }
 }
 

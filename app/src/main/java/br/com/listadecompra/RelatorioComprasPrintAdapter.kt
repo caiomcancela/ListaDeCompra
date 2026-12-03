@@ -15,6 +15,7 @@ import android.print.PrintDocumentInfo
 import android.text.TextPaint
 import android.text.TextUtils
 import br.com.listadecompra.model.Produto
+import br.com.listadecompra.model.formatarMoeda
 import java.io.FileOutputStream
 import java.io.IOException
 import java.text.SimpleDateFormat
@@ -34,7 +35,7 @@ class RelatorioComprasPrintAdapter(
     }
     private val margem = 36f
     private val inicioLinhas = 158f
-    private val alturaLinha = 30f
+    private val alturaLinha = 40f
 
     override fun onLayout(
         oldAttributes: PrintAttributes?,
@@ -144,8 +145,11 @@ class RelatorioComprasPrintAdapter(
         tinta.strokeWidth = 1f
         canvas.drawLine(margem, 136f, largura - margem, 136f, tinta)
 
-        val inicio = indice * capacidade
-        val fim = minOf(inicio + capacidade, produtos.size)
+        val inicioUltimaPagina = if (totalPaginas == 1) 0
+            else minOf((totalPaginas - 1) * capacidade, produtos.lastIndex)
+        val inicio = if (indice == totalPaginas - 1) inicioUltimaPagina else indice * capacidade
+        val fim = if (indice == totalPaginas - 2) minOf(inicio + capacidade, inicioUltimaPagina)
+            else minOf(inicio + capacidade, produtos.size)
         tinta.typeface = Typeface.DEFAULT
         for (posicao in inicio until fim) {
             val produto = produtos[posicao]
@@ -160,6 +164,18 @@ class RelatorioComprasPrintAdapter(
                 colunas,
                 inicioLinhas + (posicao - inicio) * alturaLinha
             )
+            tinta.textSize = 9f
+            escrever(
+                canvas,
+                context.getString(
+                    R.string.preco_unitario_produto,
+                    formatarMoeda(produto.precoUnitarioCentavos)
+                ),
+                margem,
+                inicioLinhas + (posicao - inicio) * alturaLinha + 15f,
+                larguraUtil
+            )
+            tinta.textSize = 10f
         }
 
         if (indice == totalPaginas - 1) {
@@ -171,6 +187,16 @@ class RelatorioComprasPrintAdapter(
                 context.getString(R.string.relatorio_total_comprados, produtos.count { it.comprado }),
                 margem,
                 yResumo + 19f,
+                larguraUtil
+            )
+            escrever(
+                canvas,
+                context.getString(
+                    R.string.total_estimado,
+                    formatarMoeda(produtos.sumOf { it.subtotalCentavos })
+                ),
+                margem,
+                yResumo + 38f,
                 larguraUtil
             )
         }
@@ -203,11 +229,11 @@ class RelatorioComprasPrintAdapter(
         ((configuracao.mediaSize?.heightMils ?: 11690) * 72 / 1000).coerceAtLeast(300)
 
     private fun capacidadePagina(altura: Int): Int =
-        ((altura - 100f - inicioLinhas) / alturaLinha).toInt().coerceAtLeast(3)
+        ((altura - 120f - inicioLinhas) / alturaLinha).toInt().coerceAtLeast(4)
 
-    // Reserva duas linhas na última página para os totais.
+    // Reserva três linhas na última página para os totais.
     private fun quantidadePaginas(altura: Int): Int {
         val capacidade = capacidadePagina(altura)
-        return ((produtos.size + 2 + capacidade - 1) / capacidade).coerceAtLeast(1)
+        return ((produtos.size + 3 + capacidade - 1) / capacidade).coerceAtLeast(1)
     }
 }

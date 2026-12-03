@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView
 import br.com.listadecompra.data.ProdutoDAO
 import br.com.listadecompra.data.ProdutoDAOSQLite
 import br.com.listadecompra.model.Produto
+import br.com.listadecompra.model.formatarMoeda
 import br.com.listadecompra.ui.ProdutoAdapter
 import br.com.listadecompra.ui.ProdutoListener
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -30,6 +31,7 @@ class MainActivity : AppCompatActivity(), ProdutoListener {
     private lateinit var adapter: ProdutoAdapter
     private lateinit var txtVazio: TextView
     private lateinit var txtResumo: TextView
+    private lateinit var txtTotalEstimado: TextView
     private lateinit var edtPesquisa: TextInputEditText
     private var produtos: List<Produto> = emptyList()
     private var produtosVisiveis: List<Produto> = emptyList()
@@ -50,6 +52,7 @@ class MainActivity : AppCompatActivity(), ProdutoListener {
         txtVazio = findViewById(R.id.txtOculto)
         adapter = ProdutoAdapter(this)
         txtResumo = findViewById(R.id.txtResumo)
+        txtTotalEstimado = findViewById(R.id.txtTotalEstimado)
         edtPesquisa = findViewById(R.id.edtPesquisa)
         edtPesquisa.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -93,6 +96,8 @@ class MainActivity : AppCompatActivity(), ProdutoListener {
         adapter.atualizar(produtosVisiveis)
         val comprados = produtosVisiveis.count { it.comprado }
         txtResumo.text = getString(R.string.resumo_produtos, produtosVisiveis.size, comprados)
+        val total = produtosVisiveis.sumOf { it.subtotalCentavos }
+        txtTotalEstimado.text = getString(R.string.total_estimado, formatarMoeda(total))
         txtVazio.setText(if (produtos.isEmpty()) R.string.lista_vazia else R.string.lista_pesquisa_vazia)
         txtVazio.visibility = if (produtosVisiveis.isEmpty()) View.VISIBLE else View.GONE
     }
@@ -136,25 +141,28 @@ class MainActivity : AppCompatActivity(), ProdutoListener {
     }
 
     private fun enviarWhatsApp() {
-        val produtos = dao.listarTodos()
+        val produtos = produtosVisiveis
 
         if (produtos.isEmpty()) {
             Toast.makeText(this, R.string.lista_compartilhar_vazia, Toast.LENGTH_SHORT).show()
             return
         }
 
-        var mensagem = "*Minha Lista de Compras*\n\n"
-
-        for (produto in produtos) {
-            val status = if (produto.comprado) "✅" else "⬜"
-
-            mensagem += "$status ${produto.nome} - ${produto.quantidade} ${produto.unidade}\n"
+        val mensagem = buildString {
+            append("*Minha Lista de Compras*\n\n")
+            val pesquisa = edtPesquisa.text?.toString()?.trim().orEmpty()
+            if (pesquisa.isNotEmpty()) {
+                append("${getString(R.string.relatorio_filtro, pesquisa)}\n\n")
+            }
+            for (produto in produtos) {
+                val status = if (produto.comprado) "✅" else "⬜"
+                append("$status ${produto.nome} - ${produto.quantidade} ${produto.unidade}\n")
+                append("   ${getString(R.string.preco_unitario_produto, formatarMoeda(produto.precoUnitarioCentavos))}\n")
+            }
+            append("\n${getString(R.string.relatorio_total, produtos.size)}")
+            append("\n${getString(R.string.relatorio_total_comprados, produtos.count { it.comprado })}")
+            append("\n*${getString(R.string.total_estimado, formatarMoeda(produtos.sumOf { it.subtotalCentavos }))}*")
         }
-
-        val comprados = produtos.count { it.comprado }
-
-        mensagem += "\nTotal de produtos: ${produtos.size}"
-        mensagem += "\nProdutos comprados: $comprados"
 
         val intent = Intent(Intent.ACTION_SEND)
         intent.type = "text/plain"

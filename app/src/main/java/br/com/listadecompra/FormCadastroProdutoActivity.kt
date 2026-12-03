@@ -1,5 +1,6 @@
 package br.com.listadecompra
 
+import android.database.SQLException
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -14,6 +15,7 @@ import br.com.listadecompra.model.Produto
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import java.math.BigDecimal
 
 class FormCadastroProdutoActivity : AppCompatActivity() {
     private lateinit var dao: ProdutoDAO
@@ -25,6 +27,8 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
     private lateinit var edtUnidade: MaterialAutoCompleteTextView
     private lateinit var layoutCategoria: TextInputLayout
     private lateinit var edtCategoria: MaterialAutoCompleteTextView
+    private lateinit var layoutPreco: TextInputLayout
+    private lateinit var edtPreco: TextInputEditText
     private var idProduto = 0
     private var comprado = false
 
@@ -49,6 +53,8 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
         edtUnidade = findViewById(R.id.edtUnidade)
         layoutCategoria = findViewById(R.id.layoutCategoria)
         edtCategoria = findViewById(R.id.edtCategoria)
+        layoutPreco = findViewById(R.id.layoutPreco)
+        edtPreco = findViewById(R.id.edtPreco)
 
         idProduto = intent.getIntExtra(EXTRA_ID, 0)
 
@@ -67,6 +73,7 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
         edtQuantidade.setText(produto.quantidade)
         edtUnidade.setText(produto.unidade, false)
         edtCategoria.setText(produto.categoria, false)
+        edtPreco.setText(BigDecimal.valueOf(produto.precoUnitarioCentavos, 2).toPlainString().replace('.', ','))
         comprado = produto.comprado
     }
 
@@ -75,11 +82,16 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
         val quantidade = edtQuantidade.text.toString().trim()
         val unidade = edtUnidade.text.toString().trim()
         val categoria = edtCategoria.text.toString().trim()
+        val precoTexto = edtPreco.text.toString().trim()
+        val preco = precoTexto.replace(',', '.').toBigDecimalOrNull()
+        val precoCentavos = preco?.takeIf { it >= BigDecimal.ZERO && it.scale() <= 2 }
+            ?.let { runCatching { it.movePointRight(2).longValueExact() }.getOrNull() }
 
         layoutNomeProduto.error = if (nome.isEmpty()) getString(R.string.erro_nome)
         else null
 
-        layoutQuantidade.error = if (quantidade.isEmpty()) getString(R.string.erro_quantidade)
+        layoutQuantidade.error = if (quantidade.replace(',', '.').toBigDecimalOrNull()?.let { it > BigDecimal.ZERO } != true)
+            getString(R.string.erro_quantidade)
         else null
 
         layoutUnidade.error = if (unidade.isEmpty()) getString(R.string.erro_unidade)
@@ -87,9 +99,10 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
 
         layoutCategoria.error = if (categoria.isEmpty()) getString(R.string.erro_categoria)
         else null
+        layoutPreco.error = if (precoCentavos == null) getString(R.string.erro_preco) else null
 
-        if (nome.isEmpty() || quantidade.isEmpty() ||
-            unidade.isEmpty() || categoria.isEmpty()) return
+        if (layoutNomeProduto.error != null || layoutQuantidade.error != null ||
+            layoutUnidade.error != null || layoutCategoria.error != null || precoCentavos == null) return
 
         val produto = Produto(
             id = idProduto,
@@ -97,16 +110,32 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
             quantidade = quantidade,
             unidade = unidade,
             categoria = categoria,
-            comprado = comprado
+            comprado = comprado,
+            precoUnitarioCentavos = precoCentavos
         )
 
-        if (idProduto == 0) {
-            dao.inserir(produto)
-        } else {
-            dao.atualizar(produto)
+        val criando = idProduto == 0
+        val salvo = try {
+            if (criando) dao.inserir(produto) > 0L
+            else dao.atualizar(produto) > 0
+        } catch (e: SQLException) {
+            false
         }
 
-        Toast.makeText(this, R.string.sucesso_cadastro, Toast.LENGTH_SHORT).show()
+        if (!salvo) {
+            Toast.makeText(
+                this,
+                if (criando) R.string.erro_cadastro else R.string.erro_edicao,
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        Toast.makeText(
+            this,
+            if (criando) R.string.sucesso_cadastro else R.string.sucesso_edicao,
+            Toast.LENGTH_SHORT
+        ).show()
         finish()
     }
 

@@ -53,6 +53,7 @@ class ProdutoDAOSQLite(context: Context) : ProdutoDAO {
         put(BancoHelper.CAMPO_UNIDADE,produto.unidade)
         put(BancoHelper.CAMPO_CAT,produto.categoria)
         put(BancoHelper.CAMPO_COMPRADO,if (produto.comprado) 1 else 0)
+        put(BancoHelper.CAMPO_PRECO,produto.precoUnitarioCentavos)
     }
 
     private fun cursorParaProdutos(cursor: Cursor) = Produto(
@@ -61,6 +62,7 @@ class ProdutoDAOSQLite(context: Context) : ProdutoDAO {
         quantidade = cursor.getString(cursor.getColumnIndexOrThrow(BancoHelper.CAMPO_QTD)),
         unidade = cursor.getString(cursor.getColumnIndexOrThrow(BancoHelper.CAMPO_UNIDADE)),
         categoria = cursor.getString(cursor.getColumnIndexOrThrow(BancoHelper.CAMPO_CAT)),
-        comprado = cursor.getInt(cursor.getColumnIndexOrThrow(BancoHelper.CAMPO_COMPRADO)) == 1
+        comprado = cursor.getInt(cursor.getColumnIndexOrThrow(BancoHelper.CAMPO_COMPRADO)) == 1,
+        precoUnitarioCentavos = cursor.getLong(cursor.getColumnIndexOrThrow(BancoHelper.CAMPO_PRECO))
     )
 }

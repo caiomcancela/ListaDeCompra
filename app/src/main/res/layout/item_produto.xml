@@ -41,6 +41,17 @@
             tools:text="Quantidade: 2 kg" />
 
         <TextView
+            android:id="@+id/txtPreco"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@id/txtNomeProduto"
+            app:layout_constraintEnd_toEndOf="@id/txtNomeProduto"
+            app:layout_constraintTop_toBottomOf="@id/txtQuantidadeUnidade"
+            tools:text="Preço unitário: R$ 5,00" />
+
+        <TextView
             android:id="@+id/txtCategoria"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -52,7 +63,7 @@
             android:textSize="12sp"
             app:layout_constraintStart_toStartOf="@id/txtNomeProduto"
             app:layout_constraintEnd_toStartOf="@id/chkComprado"
-            app:layout_constraintTop_toBottomOf="@id/txtQuantidadeUnidade"
+            app:layout_constraintTop_toBottomOf="@id/txtPreco"
             tools:text="Alimentos" />
 
         <CheckBox
@@ -69,6 +80,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/botao_excluir"
             app:tint="@color/vermelho"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
