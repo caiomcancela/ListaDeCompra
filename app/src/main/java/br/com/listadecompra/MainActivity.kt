@@ -1,11 +1,15 @@
 package br.com.listadecompra
 
 import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.print.PrintManager
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import android.content.Intent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -19,12 +23,16 @@ import br.com.listadecompra.ui.ProdutoAdapter
 import br.com.listadecompra.ui.ProdutoListener
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.textfield.TextInputEditText
 
 class MainActivity : AppCompatActivity(), ProdutoListener {
     private lateinit var dao: ProdutoDAO
     private lateinit var adapter: ProdutoAdapter
     private lateinit var txtVazio: TextView
     private lateinit var txtResumo: TextView
+    private lateinit var edtPesquisa: TextInputEditText
+    private var produtos: List<Produto> = emptyList()
+    private var produtosVisiveis: List<Produto> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +50,14 @@ class MainActivity : AppCompatActivity(), ProdutoListener {
         txtVazio = findViewById(R.id.txtOculto)
         adapter = ProdutoAdapter(this)
         txtResumo = findViewById(R.id.txtResumo)
+        edtPesquisa = findViewById(R.id.edtPesquisa)
+        edtPesquisa.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                aplicarPesquisa()
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
 
         val rvProdutos = findViewById<RecyclerView>(R.id.rvProduto)
         rvProdutos.layoutManager = LinearLayoutManager(this)
@@ -53,6 +69,9 @@ class MainActivity : AppCompatActivity(), ProdutoListener {
         findViewById<FloatingActionButton>(R.id.fabWhatsApp).setOnClickListener {
             enviarWhatsApp()
         }
+        findViewById<FloatingActionButton>(R.id.fabImprimir).setOnClickListener {
+            imprimirRelatorio()
+        }
     }
 
     override fun onResume() {
@@ -61,11 +80,35 @@ class MainActivity : AppCompatActivity(), ProdutoListener {
     }
 
     private fun carregarProdutos() {
-        val produtos = dao.listarTodos()
-        adapter.atualizar(produtos)
-        val comprados = produtos.count { it.comprado }
-        txtResumo.text = getString(R.string.resumo_produtos, produtos.size, comprados)
-        txtVazio.visibility = if (produtos.isEmpty()) View.VISIBLE else View.GONE
+        produtos = dao.listarTodos()
+        aplicarPesquisa()
+    }
+
+    private fun aplicarPesquisa() {
+        val termo = edtPesquisa.text?.toString()?.trim().orEmpty()
+        produtosVisiveis = if (termo.isEmpty()) produtos else produtos.filter {
+            it.nome.contains(termo, ignoreCase = true) ||
+                it.categoria.contains(termo, ignoreCase = true)
+        }
+        adapter.atualizar(produtosVisiveis)
+        val comprados = produtosVisiveis.count { it.comprado }
+        txtResumo.text = getString(R.string.resumo_produtos, produtosVisiveis.size, comprados)
+        txtVazio.setText(if (produtos.isEmpty()) R.string.lista_vazia else R.string.lista_pesquisa_vazia)
+        txtVazio.visibility = if (produtosVisiveis.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun imprimirRelatorio() {
+        if (produtosVisiveis.isEmpty()) {
+            Toast.makeText(this, R.string.lista_impressao_vazia, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val titulo = getString(R.string.titulo_relatorio)
+        val gerente = getSystemService(Context.PRINT_SERVICE) as PrintManager
+        gerente.print(
+            titulo,
+            RelatorioComprasPrintAdapter(this, produtosVisiveis.toList(), edtPesquisa.text?.toString()?.trim().orEmpty()),
+            null
+        )
     }
 
     override fun aoClicar(produto: Produto) {

@@ -24,7 +24,7 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
     private lateinit var layoutUnidade: TextInputLayout
     private lateinit var edtUnidade: MaterialAutoCompleteTextView
     private lateinit var layoutCategoria: TextInputLayout
-    private lateinit var edtCategoria: TextInputEditText
+    private lateinit var edtCategoria: MaterialAutoCompleteTextView
     private var idProduto = 0
     private var comprado = false
 
@@ -66,7 +66,7 @@ class FormCadastroProdutoActivity : AppCompatActivity() {
         edtNomeProduto.setText(produto.nome)
         edtQuantidade.setText(produto.quantidade)
         edtUnidade.setText(produto.unidade, false)
-        edtCategoria.setText(produto.categoria)
+        edtCategoria.setText(produto.categoria, false)
         comprado = produto.comprado
     }
 

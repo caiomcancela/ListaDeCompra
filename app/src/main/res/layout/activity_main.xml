@@ -58,6 +58,26 @@
         app:layout_constraintTop_toBottomOf="@id/txtMeusProdutos"
         tools:text="Produtos: 4 | Comprados: 2" />
 
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/campoPesquisa"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:hint="@string/pesquisar_produtos"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtResumo">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtPesquisa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvProduto"
         android:layout_width="0dp"
@@ -70,7 +90,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtResumo"
+        app:layout_constraintTop_toBottomOf="@id/campoPesquisa"
         tools:listitem="@layout/item_produto"
         tools:itemCount="4" />
 
@@ -95,6 +115,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="24dp"
+        android:contentDescription="@string/adicionar_produto"
         app:backgroundTint="?attr/colorPrimary"
         app:tint="?attr/colorOnPrimary"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -112,4 +133,16 @@
         app:layout_constraintBottom_toBottomOf="@id/fabAdicionar"
         app:layout_constraintEnd_toStartOf="@id/fabAdicionar"
         app:srcCompat="@drawable/ic_whatsapp" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabImprimir"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:contentDescription="@string/imprimir_relatorio"
+        app:backgroundTint="?attr/colorPrimaryContainer"
+        app:tint="?attr/colorOnPrimaryContainer"
+        app:layout_constraintBottom_toBottomOf="@id/fabWhatsApp"
+        app:layout_constraintEnd_toStartOf="@id/fabWhatsApp"
+        app:srcCompat="@drawable/ic_impressora" />
 </androidx.constraintlayout.widget.ConstraintLayout>

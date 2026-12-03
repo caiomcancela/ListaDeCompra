@@ -109,7 +109,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layoutCategoria"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -118,12 +118,12 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/barreiraCampos">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/edtCategoria"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textCapSentences"
-                android:maxLines="1" />
+                android:inputType="none"
+                app:simpleItems="@array/categorias_produtos" />
 
         </com.google.android.material.textfield.TextInputLayout>
 

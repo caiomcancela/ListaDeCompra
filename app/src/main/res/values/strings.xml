@@ -29,6 +29,23 @@
     <string name="enviar_whatsapp">Enviar pelo WhatsApp</string>
     <string name="whatsapp_nao_instalado">WhatsApp não instalado</string>
     <string name="lista_compartilhar_vazia">Não existem produtos para compartilhar</string>
+    <string name="pesquisar_produtos">Pesquisar por nome ou categoria</string>
+    <string name="adicionar_produto">Adicionar produto</string>
+    <string name="imprimir_relatorio">Imprimir relatório</string>
+    <string name="lista_impressao_vazia">Não existem produtos para imprimir</string>
+    <string name="lista_pesquisa_vazia">Nenhum produto encontrado para esta pesquisa.</string>
+    <string name="titulo_relatorio">Relatório da Lista de Compras</string>
+    <string name="relatorio_filtro">Pesquisa: %1$s</string>
+    <string name="relatorio_data">Gerado em: %1$s</string>
+    <string name="relatorio_pagina">Página %1$d de %2$d</string>
+    <string name="relatorio_nome">Produto</string>
+    <string name="relatorio_quantidade">Quantidade</string>
+    <string name="relatorio_categoria">Categoria</string>
+    <string name="relatorio_situacao">Situação</string>
+    <string name="relatorio_comprado">Comprado</string>
+    <string name="relatorio_pendente">Pendente</string>
+    <string name="relatorio_total">Total de produtos: %1$d</string>
+    <string name="relatorio_total_comprados">Produtos comprados: %1$d</string>
     <string-array name="unidades_medida">
         <item>Unidade (un)</item>
         <item>Quilograma (kg)</item>
@@ -44,4 +61,21 @@
         <item>Pote</item>
     </string-array>
 
+    <string-array name="categorias_produtos">
+        <item>Hortifruti</item>
+        <item>Carnes e Aves</item>
+        <item>Peixes e Frutos do Mar</item>
+        <item>Padaria</item>
+        <item>Frios e Laticínios</item>
+        <item>Mercearia</item>
+        <item>Bebidas</item>
+        <item>Congelados</item>
+        <item>Doces e Biscoitos</item>
+        <item>Temperos e Condimentos</item>
+        <item>Higiene Pessoal</item>
+        <item>Limpeza</item>
+        <item>Utilidades Domésticas</item>
+        <item>Produtos para Pets</item>
+        <item>Outros</item>
+    </string-array>
 </resources>
